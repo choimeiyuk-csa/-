@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HKDSE 化學科測驗 - 反應速率 (Rate of Reaction)</title>
+    <style>
+        :root {
+            --primary: #1a5f7a;
+            --secondary: #2298bc;
+            --success: #27ae60;
+            --danger: #c0392b;
+            --bg: #f4f7f6;
+            --white: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', "Microsoft JhengHei", sans-serif;
+            background-color: var(--bg);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 10px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 1.8rem;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        .question-block {
+            background: #fdfdfd;
+            border: 1px solid #e0e0e0;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        .question-text {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        .options label {
+            display: block;
+            padding: 10px;
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-weight: normal;
+        }
+        .options label:hover {
+            background: #eef7fa;
+        }
+        .options input {
+            margin-right: 10px;
+        }
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover {
+            background-color: var(--secondary);
+        }
+        .btn-submit:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+        }
+        .result-section {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #e8f6f3;
+            border: 2px solid var(--success);
+        }
+        .score-display {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--success);
+            text-align: center;
+        }
+        .ai-explanation {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            display: none;
+        }
+        .loading {
+            text-align: center;
+            font-weight: bold;
+            color: var(--secondary);
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>化學科線上測驗：反應速率 (Rate of Reaction)</h1>
+    
+    <div class="form-group">
+        <h2>學生個人資料</h2>
+        <label for="studentName">學生姓名：</label>
+        <input type="text" id="studentName" placeholder="例如：陳大文" required>
+        
+        <label for="studentClass" style="margin-top:10px;">班別：</label>
+        <input type="text" id="studentClass" placeholder="例如：6A" required>
+        
+        <label for="studentId" style="margin-top:10px;">學號：</label>
+        <input type="text" id="studentId" placeholder="例如：15" required>
+    </div>
+
+    <h2>選擇題 (共5題，每題20分)</h2>
+    <form id="quizForm">
+        <div class="question-block" id="qb1">
+            <div class="question-text">1. 在室溫下，將相同質量的過量鋅粒（Zn）分別加入下列四種溶液中。哪一種溶液產生氫氣的初始速率最高？</div>
+            <div class="options">
+                <label><input type="radio" name="q1" value="A"> A. 50 cm³ 的 1.0 M 氫氯酸 (HCl)</label>
+                <label><input type="radio" name="q1" value="B"> B. 50 cm³ 的 1.0 M 乙酸 (CH₃COOH)</label>
+                <label><input type="radio" name="q1" value="C"> C. 25 cm³ 的 2.0 M 氫氯酸 (HCl)</label>
+                <label><input type="radio" name="q1" value="D"> D. 100 cm³ 的 0.5 M 硫酸 (H₂SO₄)</label>
+            </div>
+            <div class="ai-explanation" id="exp1"></div>
+        </div>
+
+        <div class="question-block" id="qb2">
+            <div class="question-text">2. 根據碰撞理論（Collision Theory），隨着溫度升高，化學反應速率顯著增加的**最主要**原因是甚麼？</div>
+            <div class="options">
+                <label><input type="radio" name="q2" value="A"> A. 反應物微粒之間的碰撞頻率增加</label>
+                <label><input type="radio" name="q2" value="B"> B. 反應的活化能（Activation Energy）降低</label>
+                <label><input type="radio" name="q2" value="C"> C. 具有等於或大於活化能的微粒分數（Fraction of particles）顯著增加</label>
+                <label><input type="radio" name="q2" value="D"> D. 反應的焓變（Enthalpy Change）增加</label>
+            </div>
+            <div class="ai-explanation" id="exp2"></div>
+        </div>
+
+        <div class="question-block" id="qb3">
+            <div class="question-text">3. 下列哪一種方法**不適合**用來量度過氧化氫 (H₂O₂) 在二氧化錳 (MnO₂) 催化下的分解速率？<br>方程式：2H₂O₂(aq) → 2H₂O(l) + O₂(g)</div>
+            <div class="options">
+                <label><input type="radio" name="q3" value="A"> A. 隨時間量度收集到的氧氣體積</label>
+                <label><input type="radio" name="q3" value="B"> B. 隨時間量度反應混合物的體積變化</label>
+                <label><input type="radio" name="q3" value="C"> C. 隨時間量度反應系統總質量的減少</label>
+                <label><input type="radio" name="q3" value="D"> D. 利用滴定法隨時間量度反應物 H₂O₂ 濃度的變化</label>
+            </div>
+            <div class="ai-explanation" id="exp3"></div>
+        </div>
+
+        <div class="question-block" id="qb4">
+            <div class="question-text">4. 關於催化劑（Catalyst）對化學反應的影響，下列哪一項敘述是正確的？</div>
+            <div class="options">
+                <label><input type="radio" name="q4" value="A"> A. 催化劑能增加生成物的最終產量（Yield）</label>
+                <label><input type="radio" name="q4" value="B"> B. 催化劑只會加快正反應的速率，而不會影響逆反應速率</label>
+                <label><input type="radio" name="q4" value="C"> C. 在反應結束時，催化劑的質量及化學性質均保持不變</label>
+                <label><input type="radio" name="q4" value="D"> D. 催化劑透過提高反應物微粒的動能來加快反應速率</label>
+            </div>
+            <div class="ai-explanation" id="exp4"></div>
+        </div>
+
+        <div class="question-block" id="qb5">
+            <div class="question-text">5. 將過量的碳酸鈣（CaCO₃）固體加入固定體積的 1.0 M HCl(aq) 中。若要使反應的**初始速率增加**，但**不改變**產生的二氧化碳最終體積，應採取下列哪種方法？</div>
+            <div class="options">
+                <label><input type="radio" name="q5" value="A"> A. 增加 HCl(aq) 的體積，但保持濃度為 1.0 M</label>
+                <label><input type="radio" name="q5" value="B"> B. 提高反應的溫度</label>
+                <label><input type="radio" name="q5" value="C"> C. 改用 2.0 M 的 HCl(aq)，體積與原來相同</label>
+                <label><input type="radio" name="q5" value="D"> D. 增加碳酸鈣固體的質量</label>
+            </div>
+            <div class="ai-explanation" id="exp5"></div>
+        </div>
+
+        <button type="button" class="btn-submit" id="submitBtn" onclick="submitQuiz()">完成測驗並提交成績</button>
+        <div class="loading" id="loadingText">正在運算成績及發送報告，請稍候...</div>
+    </form>
+
+    <div class="result-section" id="resultSection">
+        <div class="score-display" id="finalScore"></div>
+        <p style="text-align: center; font-weight: bold; color: var(--primary);">成績報告及AI題解已成功傳送至科主任的電郵。<br>請在上方各題查看屬於你的專屬 AI 題解！</p>
+    </div>
+</div>
+
+<script>
+    // 測驗題解與標準答案數據庫
+    const quizData = {
+        q1: { ans: 'C', exp: '【AI 題解】：正確答案為 C。反應的初始速率主要取決於氫離子 [H⁺] 的濃度。A為1.0 M 強酸；B為弱酸，[H⁺]遠低於1.0 M；C為2.0 M強酸，[H⁺]濃度最高；D為0.5 M 二元強酸，[H⁺]濃度約為1.0 M。因此C的 [H⁺] 濃度最高，初始速率最快。' },
+        q2: { ans: 'C', exp: '【AI 題解】：正確答案為 C。根據麥克斯韋-玻爾茲曼分佈（Maxwell-Boltzmann distribution），溫度升高會令微粒的平均動能增加，導致擁有能量大於或等於活化能的微粒分數呈現「指數級」顯著增加，這是速率增加的最主要原因。A的碰撞頻率雖然增加，但影響輕微；B錯誤，溫度不會改變活化能。' },
+        q3: { ans: 'B', exp: '【AI 題解】：正確答案為 B。反應物 H₂O₂ 和生成物 H₂O 均為液態/水溶液，整體的液體體積在反應前後幾乎沒有顯著改變，因此無法用來量度速率。A、C可透過量度生成氣體 O₂ 的體積或系統質量流失來測量；D可利用高錳酸鉀滴定來找出 H₂O₂ 濃度變化。' },
+        q4: { ans: 'C', exp: '【AI 題解】：正確答案為 C。催化劑的作用是提供另一條活化能較低的反應途徑，它在反應前後的「質量」和「化學性質」保持不變（但物理狀態可能改變）。A錯誤，它不影響平衡位置/產量；B錯誤，它會同等程度加快正逆反應；D錯誤，它不改變微粒動能。' },
+        q5: { ans: 'B', exp: '【AI 題解】：正確答案為 B。題目要求「增加初始速率」且「CO₂產量不變」。由於 CaCO₃ 過量，CO₂ 的最終產量由限量試劑 HCl 的摩爾數決定。A和C均增加了 HCl 的摩爾數，會增加 CO₂ 的產量；D增加過量試劑的質量不會影響速率（除非改變表面積如轉為粉末）也不影響產量；B提高溫度能增加速率，且不影響反應物的摩爾數，故最終產量不變。' }
+    };
+
+    function submitQuiz() {
+        const name = document.getElementById('studentName').value.trim();
+        const sClass = document.getElementById('studentClass').value.trim();
+        const sId = document.getElementById('studentId').value.trim();
+
+        if (!name || !sClass || !sId) {
+            alert('請先填妥完整的學生個人資料！');
+            return;
+        }
+
+        let score = 0;
+        let allAnswered = true;
+        let emailSummary = `學生姓名：${name}\n班別：${sClass}\n學號：${sId}\n\n【答題詳情】\n`;
+
+        // 批改每一題
+        for (let i = 1; i <= 5; i++) {
+            const selected = document.querySelector(`input[name="q${i}"]:checked`);
+            if (!selected) {
+                allAnswered = false;
+                break;
+            }
+            
+            const studentAns = selected.value;
+            const correctAns = quizData[`q${i}`].ans;
+            const explanation = quizData[`q${i}`].exp;
+            
+            let resultMark = "❌ 錯誤";
+            if (studentAns === correctAns) {
+                score += 20;
+                resultMark = "✅ 正確";
+            }
+            
+            // 顯示 AI 題解在畫面上
+            const expDiv = document.getElementById(`exp${i}`);
+            expDiv.innerHTML = `<strong>你的答案：${studentAns} | 標準答案：${correctAns}</strong><br>${explanation}`;
+            expDiv.style.display = 'block';
+
+            // 組合電郵摘要
+            emailSummary += `第${i}題：${resultMark} (學生答案: ${studentAns}, 正確答案: ${correctAns})\n${explanation}\n\n`;
+        }
+
+        if (!allAnswered) {
+            alert('請確保所有題目均已作答！');
+            return;
+        }
+
+        // 鎖定按鈕及顯示載入中
+        document.getElementById('submitBtn').disabled = true;
+        document.getElementById('loadingText').style.display = 'block';
+        
+        emailSummary = `總分：${score} / 100\n\n` + emailSummary;
+
+        // Web3Forms API 提交
+        const formData = new FormData();
+        formData.append("access_key", "92133db9-368b-4474-af56-b4766c422025");
+        formData.append("subject", `【DSE化學測驗成績】反應速率 - ${sClass}班 ${name} (${sId}號) - 得分: ${score}`);
+        formData.append("from_name", "化學科 AI 評估系統");
+        formData.append("to_email", "choimeiyuk@csa.edu.hk"); // 指定收件人電郵，僅作記錄展示，Web3Forms實際派送由Access Key登記電郵決定，但可利用此欄位呈現於電郵內文。
+        formData.append("message", emailSummary);
+
+        fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            body: formData
+        })
+        .then(async (response) => {
+            const json = await response.json();
+            if (response.status == 200) {
+                document.getElementById('loadingText').style.display = 'none';
+                document.getElementById('finalScore').innerText = `你的總分：${score} / 100`;
+                document.getElementById('resultSection').style.display = 'block';
+                document.getElementById('submitBtn').style.display = 'none';
+            } else {
+                console.log(response);
+                alert('成績計算成功，但在發送電郵時發生錯誤。請截圖通知老師。');
+            }
+        })
+        .catch(error => {
+            console.log(error);
+            alert('網絡錯誤，無法發送成績報告，請檢查網絡連線。');
+            document.getElementById('loadingText').style.display = 'none';
+            document.getElementById('submitBtn').disabled = false;
+        });
+    }
+</script>
+</body>
+</html>
